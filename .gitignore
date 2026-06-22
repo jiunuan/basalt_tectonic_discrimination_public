@@ -1,0 +1,54 @@
+# ============================================================
+#  Partial-release .gitignore
+#  Goal: publish only non-core code + de-identified samples;
+#        keep core code/data/weights out of version control.
+# ============================================================
+
+# -- Data: nothing tracked except the small samples and the README --
+data/**
+!data/README.md
+!data/samples/
+!data/samples/**
+
+# -- Core code / weights (not included; guard against accidental commits) --
+04_model/**
+!04_model/README.md
+05_interpretation/**
+!05_interpretation/README.md
+# 06 scripts that load / couple to the GeoDAN model
+06_archean_application/archean_vit_transformer_dualstream_predict_analysis.py
+06_archean_application/extended_archean_pool_analysis.py
+06_archean_application/domain_shift_diagnostics.py
+06_archean_application/figure9_redesign.py
+06_archean_application/figure9_sensitivity.py
+
+# -- Model weights / binary artifacts --
+*.pth
+*.joblib
+*.npy
+*.npz
+*.pkl
+
+# -- Python --
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# -- Frontend / workflow designer (artifacts & deps) --
+tools/geochem_workflow_designer/node_modules/
+tools/geochem_workflow_designer/dist/
+tools/geochem_workflow_designer/.vite/
+tools/geochem_workflow_designer/artifacts/
+tools/geochem_workflow_designer/runs/
+
+# -- Editor / OS --
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
