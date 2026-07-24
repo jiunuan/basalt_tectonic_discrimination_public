@@ -10,14 +10,14 @@ included.
 | Script | Purpose |
 |---|---|
 | `archean_s3_preprocess.py` | Archean data preprocessing (field alignment / cleaning) |
-| `standardize_craton_with_ai.py` | Craton-name standardization (LLM-assisted, requires an API) |
-| `archean_case_studies_map_ridgeline.py` | 6-craton case-study composition bars + high-arc-signal age ridgeline (consumes the prediction table) |
+| `standardize_craton_names.py` | Deterministic offline standardization; geographic names were standardized and manually verified |
+| `archean_case_studies_map_ridgeline.py` | 6-craton composition heatmap + high-arc-signal age ridgeline; reads the included compact case-study tables |
 | `pca_distribution_consistency.py` | PCA distribution consistency: modern training set vs. Archean application set |
 | `training_application_distribution_consistency.py` | Distribution-consistency diagnostics on majors / discrimination ratios |
 
-> The downstream scripts above need to read the GeoDAN prediction table (a core output, not
-> included), so they currently cannot run end-to-end; they are provided to illustrate the
-> analysis and plotting methodology.
+> The case-study heatmap/ridgeline can be reproduced from the compact derived tables under
+> `data/archean/outputs/archean_case_studies/predictions/`. PCA and full
+> training-application diagnostics still require the full modern/Archean data release.
 
 ## Not included (load / couple to the GeoDAN model)
 

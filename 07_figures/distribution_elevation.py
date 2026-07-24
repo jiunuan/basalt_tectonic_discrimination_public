@@ -94,7 +94,7 @@ world_map_path = str(FIGURES_DIR / "assets" / "ocean_world_4326_z3_4096x1935.png
 # 是否降低底图视觉强度：True 表示底图变浅，False 表示使用原始底图
 reduce_basemap_intensity = True
 # 底图变浅强度，数值越大越接近白色
-basemap_fade_strength = 0.28
+basemap_fade_strength = 0.36
 world_map = imread(world_map_path)
 
 # 显示世界地图图像，可选择是否与白色混合以降低底图视觉强度，让样点更突出
@@ -108,13 +108,34 @@ else:
 ax.imshow(world_map_display, extent=[-180, 180, -90, 90], aspect='auto')
 
 # 绘制数据点
-sc = ax.scatter(longitudes, latitudes, c=colors, s=60, alpha=1, edgecolor='k', zorder=5)
+# 中文注释：轻微偏移的透明阴影使全球散点在底图上更容易辨认。
+shadow_longitudes = np.asarray(longitudes, dtype=float) + 0.55
+shadow_latitudes = np.asarray(latitudes, dtype=float) - 0.35
+ax.scatter(
+    shadow_longitudes,
+    shadow_latitudes,
+    c='black',
+    s=40,
+    alpha=0.02,
+    edgecolor='none',
+    zorder=4,
+)
+sc = ax.scatter(
+    longitudes,
+    latitudes,
+    c=colors,
+    s=80,
+    alpha=1,
+    edgecolor='k',
+    linewidth=0.7,
+    zorder=5,
+)
 
 # 设置经纬度刻度和标签
 ax.set_xticks(np.arange(-180, 181, 60))
 ax.set_yticks(np.arange(-90, 91, 45))
-ax.set_xticklabels(['180°W', '120°W', '60°W', '0°', '60°E', '120°E', '180°E'], fontsize=18)
-ax.set_yticklabels(['90°S', '45°S', '0°', '45°N', '90°N'], fontsize=18)
+ax.set_xticklabels(['180°W', '120°W', '60°W', '0°', '60°E', '120°E', '180°E'], fontsize=26)
+ax.set_yticklabels(['90°S', '45°S', '0°', '45°N', '90°N'], fontsize=26)
 
 ax.tick_params(axis='x', length=10, pad=20)  # 增加 x 轴标签的垂直间距
 ax.tick_params(axis='y', length=10, pad=10)  # 增加 y 轴标签的水平间距
@@ -122,21 +143,48 @@ ax.tick_params(axis='y', length=10, pad=10)  # 增加 y 轴标签的水平间距
 ax.set_xlim(-180, 180)
 ax.set_ylim(-90, 90)
 
+# 中文注释：显式设置地图外框，避免依赖 Matplotlib 默认边框样式。
+for spine in ax.spines.values():
+    spine.set_visible(True)
+    spine.set_color('#000000')
+    spine.set_linewidth(0.6)
+
 # 添加图例
-legend_elements = [plt.Line2D([0], [0], marker='o', color='w',
-                              label=f"{label_mapping[setting]}",
-                              markerfacecolor=color, markersize=20)
-                   for setting, color in tectonic_colors.items()]
+legend_order = [
+    'Continental arc',
+    'Island arc',
+    'Intra-oceanic arc',
+    'BACK-ARC_BASIN',
+    'OCEANIC PLATEAU',
+    'OCEAN ISLAND',
+    'CONTINENTAL FLOOD BASALT',
+    'SPREADING_CENTER',
+    'CONTINENTAL_RIFT',
+]
+legend_elements = [
+    plt.Line2D(
+        [0],
+        [0],
+        marker='o',
+        color='w',
+        label=label_mapping[setting],
+        markerfacecolor=tectonic_colors[setting],
+        markeredgecolor='k',
+        markeredgewidth=0.9,
+        markersize=16,
+    )
+    for setting in legend_order
+]
 
 # 将图例放在右下角
 ax.legend(handles=legend_elements, loc='lower right', bbox_to_anchor=(0.79, -0.005),
-          ncol=3, fontsize=24)
+          ncol=3, fontsize=24, columnspacing=0.8)
 
 # 添加底图来源标注，避免图片使用时遗漏版权/来源信息
-ax.text(0.915, 0.02, 'ESRI GEBCO Garmin',
+ax.text(0.936, 0.012, 'ESRI GEBCO Garmin',
         transform=ax.transAxes,
         ha='right', va='bottom',
-        fontsize=20, color='black',
+        fontsize=16, color='#666666',
         # bbox=dict(facecolor='white', edgecolor='none', alpha=0.65, pad=3),
         zorder=10)
 # 调整布局以适应图例

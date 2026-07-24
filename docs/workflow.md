@@ -49,7 +49,7 @@ contains hard-coded absolute paths.
 | 8' | **5-fold cross-validation within the training set** | `04_model/kfold_vit_transformer.py` | ⛔ not included |
 | 9 | **SHAP interpretability (Figure 7)** | `05_interpretation/*` | ⛔ not included |
 | 10a | **Archean candidate-pool construction (calls GeoDAN)** | `06_archean_application/extended_archean_pool_analysis.py` | ⛔ not included |
-| 10b | Craton-name standardization (LLM-assisted) | `06_archean_application/standardize_craton_with_ai.py` | ✅ |
+| 10b | Geographic names were standardized and manually verified | `06_archean_application/standardize_craton_names.py` | ✅ |
 | 10c | **Archean missing-encoded prediction (main entry)** | `06_archean_application/archean_vit_transformer_dualstream_predict_analysis.py` | ⛔ not included |
 | 10d | **Figure 9 redesign + bin sensitivity** | `06_archean_application/figure9_redesign.py`, `figure9_sensitivity.py` | ⛔ not included |
 | 10e | 6-craton case-study composition + ridgeline | `06_archean_application/archean_case_studies_map_ridgeline.py` | ✅ |
@@ -58,8 +58,8 @@ contains hard-coded absolute paths.
 | 11 | Data-distribution boxplots / global geographic map | `07_figures/selected_element_boxplots.py`, `distribution_elevation.py` | ✅ |
 
 > ✅ = included; ⛔ = not included in this partial release, provided separately with the full version.
-> The ✅ Archean downstream scripts (10b/10e/10g) consume the GeoDAN prediction table (a core
-> output, not included), so they currently cannot run end-to-end and serve only to illustrate the methodology.
+> Step 10e runs from the included compact six-case prediction tables. Steps 10b and 10g still
+> require the full Archean/modern data release or a complete GeoDAN prediction table.
 
 ---
 
@@ -88,6 +88,10 @@ python 02_imputation/imputation_train_predict.py
 python 03_normalization/normalize_major_elements.py
 python 03_normalization/selective_smote.py
 python 03_normalization/normalize.py
+# 10b Geographic-name standardization (after the prediction table is available)
+python 06_archean_application/standardize_craton_names.py
+# 10e Six-case composition heatmap + high-arc age ridgeline
+python 06_archean_application/archean_case_studies_map_ridgeline.py
 # 11 Data-distribution figures
 python 07_figures/selected_element_boxplots.py
 python 07_figures/distribution_elevation.py   # optional: requires a world basemap

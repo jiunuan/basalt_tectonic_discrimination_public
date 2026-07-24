@@ -9,6 +9,11 @@ data/**
 !data/README.md
 !data/samples/
 !data/samples/**
+!data/archean/
+!data/archean/outputs/
+!data/archean/outputs/archean_case_studies/
+!data/archean/outputs/archean_case_studies/predictions/
+!data/archean/outputs/archean_case_studies/predictions/*_predictions.csv
 
 # -- Core code / weights (not included; guard against accidental commits) --
 04_model/**
@@ -39,13 +44,6 @@ venv/
 env/
 *.egg-info/
 .pytest_cache/
-
-# -- Frontend / workflow designer (artifacts & deps) --
-tools/geochem_workflow_designer/node_modules/
-tools/geochem_workflow_designer/dist/
-tools/geochem_workflow_designer/.vite/
-tools/geochem_workflow_designer/artifacts/
-tools/geochem_workflow_designer/runs/
 
 # -- Editor / OS --
 .vscode/

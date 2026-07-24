@@ -14,9 +14,9 @@
 ## About this repository (partial release)
 
 This is a **partial release**. It publishes the data acquisition & preprocessing,
-missing-value imputation, standardization / normalization, visualization, methodology
-documentation, and the visual workflow designer, together with **de-identified data
-samples** that illustrate the field schema. The **core model GeoDAN (dual-stream
+missing-value imputation, standardization / normalization, visualization, and methodology
+documentation, together with **de-identified data samples** that illustrate the field
+schema. The **core model GeoDAN (dual-stream
 ViT + Transformer with explicit missing-value encoding) — its architecture and training
 code, the trained weights, the model-coupled SHAP interpretability code, the core
 Archean missing-encoded prediction scripts, as well as the full datasets and prediction
@@ -35,12 +35,12 @@ before then, please contact the corresponding author by email.
 | `03_normalization/` | Anhydrous major-element standardization + selective SMOTE + quantile-bin normalization | ✅ included |
 | `07_figures/` | Data-distribution / geographic figures | ✅ included |
 | `config/`, `docs/` | Path configuration, end-to-end methodology docs | ✅ included |
-| `tools/geochem_workflow_designer/` | Visual workflow designer (example workflows removed) | ✅ included |
 | `data/samples/` | De-identified data samples (insufficient to train / reproduce) | ✅ included |
+| `data/archean/.../predictions/` | Compact derived tables for the six-case heatmap/ridgeline | ✅ included |
 | `04_model/` | **GeoDAN dual-stream architecture + training + ablations / baselines + 5-fold CV** | ⛔ not included |
 | `05_interpretation/` | **SHAP interpretability (Figure 7, model-coupled)** | ⛔ not included |
 | `06_archean_application/` (core prediction scripts) | **Archean missing-encoded prediction + candidate-pool construction + Figure 9 + domain-shift diagnostics** | ⛔ not included |
-| Model weights `*.pth`, full data, prediction tables | — | ⛔ not included (data via Zenodo) |
+| Model weights `*.pth`, full data, full prediction tables | — | ⛔ not included (data via Zenodo) |
 
 ---
 
@@ -102,8 +102,8 @@ pip install -r requirements.txt
 
 ## 4. Runnable (included) parts
 
-All stage scripts take **no command-line arguments**; configuration lives at the top of each
-script and in `config/paths.py`:
+All included stage scripts run without required command-line arguments; their default paths
+are defined in `config/paths.py`:
 
 ```bash
 # (1) Preprocessing (the GUIs are optional tuning tools)
@@ -123,10 +123,16 @@ python 03_normalization/normalize.py
 # (4) Data-distribution figures
 python 07_figures/selected_element_boxplots.py
 python 07_figures/distribution_elevation.py   # optional: requires a world basemap
+
+# (5) Archean geographic-name standardization (after prediction output is available)
+python 06_archean_application/standardize_craton_names.py
+
+# (6) Six-case composition heatmap + high-arc age ridgeline
+python 06_archean_application/archean_case_studies_map_ridgeline.py
 ```
 
-> These steps require the full data. `data/samples/` contains only de-identified samples for
-> inspecting the field schema and is **not sufficient** to actually run or reproduce results.
+> The six-case figure uses the included compact derived tables. The preprocessing,
+> normalization, PCA and full distribution-consistency steps still require the full data release.
 
 **Leakage-prevention convention:** the train/test split happens at the split step; afterwards
 the global imputer, SMOTE, and quantile boundaries are **fit on the training set only**
@@ -138,34 +144,18 @@ only transformed. The Archean set is not imputed — missing values are encoded 
 
 ## 5. Data availability
 
-See **[data/README.md](data/README.md)**. This repository ships de-identified samples under
-`data/samples/`; the full datasets (modern merged table, Archean candidate pool, GeoDAN
-prediction results) will be released via Zenodo with a DOI.
+See **[data/README.md](data/README.md)**. This repository ships de-identified schema samples
+and compact six-case plotting tables; the full datasets (modern merged table, Archean
+candidate pool and complete GeoDAN prediction results) will be released via Zenodo with a DOI.
 
 ---
 
-## 6. Visual workflow designer (tools/geochem_workflow_designer)
-
-A drag-and-drop tool to orchestrate and visualize the data-processing pipeline
-(Python backend + Vue frontend). This release **does not include the example workflow
-definitions** (they reference the core model chain and local paths); the designer itself works:
-
-```bash
-cd tools/geochem_workflow_designer
-pip install -r requirements.txt
-npm install
-python app.py                 # start backend API + Vue frontend
-# backend only: python app.py --backend-only
-```
-
----
-
-## 7. Citation
+## 6. Citation
 
 Full citation information (paper and Zenodo dataset, with DOIs) will be added upon the
 official release.
 
-## 8. License / Acknowledgements / Contact
+## 7. License / Acknowledgements / Contact
 
 - **License:** [MIT License](LICENSE) (please complete the author information in `LICENSE`).
 - **Acknowledgements:** the GEOROC and PetDB databases and their data contributors;

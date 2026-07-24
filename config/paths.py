@@ -115,6 +115,10 @@ ARCHEAN_POOL_MASK_CSV   = ARCHEAN_POOL_DIR / "expanded_archean_missing_mask.csv"
 ARCHEAN_FINAL_DIR             = ARCHEAN_OUTPUT_DIR / "archean_geodan_final"
 ARCHEAN_FINAL_MASK_CSV        = ARCHEAN_FINAL_DIR / "expanded_archean_missing_mask.csv"
 ARCHEAN_FINAL_PREDICTIONS_CSV = ARCHEAN_FINAL_DIR / "expanded_archean_predictions.csv"
+# 人工核验地理名称的确定性标准化结果
+ARCHEAN_STANDARDIZED_CSV = PROJECT_ROOT / (
+    "data/archean/outputs/extended_archean_pool/expanded_archean_basalt.csv"
+)
 
 # 6 克拉通案例研究输出
 ARCHEAN_CASE_DIR = ARCHEAN_OUTPUT_DIR / "archean_case_studies"

@@ -35,7 +35,7 @@ ELEMENT_LABELS = {
     "NB(PPM)": "Nb (ppm)",
     "LA(PPM)": "La (ppm)",
     "DY(PPM)": "Dy (ppm)",
-    "TIO2(WT%)": r"TiO$_2$ (wt%)",
+    "TIO2(WT%)": r"TiO$_2$ (wt.%)",
 }
 
 # 各元素的纵轴尺度与刻度设置。
@@ -45,7 +45,7 @@ ELEMENT_SCALES = {
     "BA(PPM)": ("log", [1, 10, 100, 1000, 10000]),
     "TH(PPM)": ("log", [0.01, 0.1, 1, 10, 100]),
     "NB(PPM)": ("log", [0.1, 1, 10, 100, 1000]),
-    "LA(PPM)": ("log", [1, 10, 100, 1000]),
+    "LA(PPM)": ("log", [1, 10, 80]),
     "DY(PPM)": ("linear", None),
     "TIO2(WT%)": ("linear", None),
 }
@@ -56,16 +56,17 @@ LOG_Y_LIMIT_QUANTILES = {
     "BA(PPM)": 0.998,
     "TH(PPM)": 0.998,
     "NB(PPM)": 0.998,
+    "LA(PPM)": 0.995,
 }
-# 对数轴顶部统一增加 0.18 个数量级，避免最高散点紧贴面板边界。
-LOG_Y_LIMIT_PADDING_DECADES = 0.28
+# 对数轴顶部统一增加 0.16 个数量级，避免最高散点紧贴面板边界。
+LOG_Y_LIMIT_PADDING_DECADES = 0.16
 
 # Dy 和 TiO2 的少数高值会把线性轴上限撑得偏高，这里只收紧主分布展示范围。
 LINEAR_Y_LIMIT_QUANTILES = {
-    "DY(PPM)": 0.998,
+    "DY(PPM)": 0.995,
     "TIO2(WT%)": 0.998,
 }
-LINEAR_Y_LIMIT_PADDING = 1.05
+LINEAR_Y_LIMIT_PADDING = 1.02
 
 # 将原始构造环境名称统一转换为论文图中更简洁的缩写。
 TECTONIC_ABBR = {
@@ -90,30 +91,33 @@ TECTONIC_ABBR = {
     "CR": "CR",
 }
 
-# 固定横轴类别顺序：洋中脊 → 弧后 → 弧相关 → 板内/地幔柱相关，体现地质过程逻辑。
-# 所有子图共享同一顺序，便于跨子图直接比较。
-TECTONIC_ORDER = ["MOR", "BAB", "IOA", "IA", "CA", "CR", "CF", "OP", "OI"]
+# 固定横轴类别顺序，便于跨子图直接比较。
+TECTONIC_ORDER = ["CA", "IA", "IOA", "BAB", "MOR", "OP", "OI", "CR", "CF"]
+CATEGORY_SPACING = 1.20
 
 # 每个构造环境对应一种固定颜色：低饱和、偏灰、分组一致的 Nature 风格配色。
 TECTONIC_COLORS = {
-    "MOR": "#7FB7B2",  # 灰青色
-    "BAB": "#88A9C3",  # 灰蓝色
-    "IOA": "#E6B377",  # 柔和橙黄
-    "IA": "#EDB67A",   # 浅暖橙
-    "CA": "#E98C68",   # 珊瑚橙
-    "CR": "#C9B383",   # 卡其棕
-    "CF": "#B7AA84",   # 橄榄卡其
-    "OP": "#B7A1C9",   # 灰紫色
-    "OI": "#C8B9D8",   # 浅紫灰
+    "CA": "#C9826E",
+    "IA": "#D8A06F",
+    "IOA": "#D6B67A",
+    "BAB": "#8EA7B8",
+    "MOR": "#78AAA2",
+    "OP": "#8F91BA",
+    "OI": "#B2A0C7",
+    "CR": "#B7A36F",
+    "CF": "#9E9576",
 }
 
 # jitter 散点叠加参数：散点仅用于展示分布形态，箱体统计量始终基于全部数据。
 # 为避免大类别（上万样本）散点过于拥挤，每个类别最多随机抽取 JITTER_MAX_POINTS 个点叠加显示。
 JITTER_WIDTH = 0.18       # x 方向抖动幅度
-JITTER_MAX_POINTS = 300   # 每个类别叠加散点的上限
-SCATTER_SIZE = 3.5        # 散点大小（较小）
-SCATTER_ALPHA = 0.28      # 散点透明度（较低，比箱体更透明）
-BOX_ALPHA = 0.85          # 箱体填充透明度
+JITTER_MAX_POINTS = 120   # 每个类别叠加散点的上限
+SCATTER_SIZE = 2.4        # 散点大小
+SCATTER_ALPHA = 0.14      # 散点透明度
+SCATTER_HALO_SIZE = 7.2   # 散点底层柔和光晕
+SCATTER_HALO_ALPHA = 0.055
+BOX_ALPHA = 0.78          # 箱体填充透明度
+BOX_WIDTH = 0.78
 JITTER_SEED = 0           # 抽样与抖动的随机种子，保证可复现
 
 
@@ -184,38 +188,64 @@ def _format_linear_tick(value: float, _pos: int) -> str:
 
 
 def _style_axis(ax: plt.Axes) -> None:
-    """统一子图的 Nature 风格外观：去顶/右边框、细坐标轴、淡水平网格、白底。"""
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    for side in ("left", "bottom"):
+    """统一子图外观：四边框、细坐标轴、淡水平网格、白底。"""
+    for side in ("left", "right", "top", "bottom"):
+        ax.spines[side].set_visible(True)
         ax.spines[side].set_color("#333333")
-        ax.spines[side].set_linewidth(0.8)
+        ax.spines[side].set_linewidth(0.6)
 
-    # 网格仅保留很淡的水平点线，置于数据之下，不抢眼。
     ax.set_axisbelow(True)
-    ax.grid(axis="y", which="major", linestyle=(0, (1, 3)),
-            linewidth=0.5, color="#cccccc", alpha=0.9)
+    ax.grid(
+        axis="y",
+        which="major",
+        linestyle=(0, (1, 3)),
+        linewidth=0.4,
+        color="#d6d6d6",
+        alpha=0.65,
+    )
     ax.grid(axis="x", visible=False)
 
-    ax.tick_params(axis="both", which="major", labelsize=8,
-                   width=0.8, length=3, colors="#333333")
+    # 中文注释：整体字体略微放大，保证多面板图中刻度清晰。
+    ax.tick_params(axis="both", which="major", labelsize=9, width=0.8, length=3, colors="#333333")
     ax.tick_params(axis="both", which="minor", length=0)
-    # y轴刻度值承载读数信息，使用半粗体让小字号下更清楚。
     for label in ax.get_yticklabels():
         label.set_fontweight("semibold")
     ax.set_xlabel("")
     ax.set_ylabel("")
 
 
+def _panel_tag(ax: plt.Axes, tag: str) -> None:
+    """在子图左上角外侧绘制与主项目一致的面板编号。"""
+    # 中文注释：使用固定点数偏移，避免布局变化造成编号漂移。
+    ax.annotate(
+        tag,
+        xy=(0, 1),
+        xycoords="axes fraction",
+        xytext=(-36, -8),
+        textcoords="offset points",
+        ha="left",
+        va="bottom",
+        fontsize=20,
+        fontweight="bold",
+        color="#222222",
+        clip_on=False,
+        zorder=5,
+    )
+
+
 def create_selected_element_boxplots(
     df: pd.DataFrame, output_path: Path
 ) -> Path:
     """生成 2×3 的组合箱线图（叠加 jitter 散点），保存为高分辨率 PNG。"""
-    # 清爽的无衬线字体；mathtext 也用无衬线，使面板标号与 TiO2 下标风格统一。
     plt.rcParams.update(
         {
             "font.family": "sans-serif",
             "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+            # 中文注释：整体字号与主项目六联图保持一致。
+            "font.size": 11,
+            "axes.labelsize": 11,
+            "xtick.labelsize": 9,
+            "ytick.labelsize": 9,
             "mathtext.fontset": "dejavusans",
             "axes.unicode_minus": False,
             "figure.facecolor": "white",
@@ -227,16 +257,18 @@ def create_selected_element_boxplots(
     n_categories = len(TECTONIC_ORDER)
     rng = np.random.default_rng(JITTER_SEED)
 
-    fig, axes = plt.subplots(2, 3, figsize=(10.5, 6.4), constrained_layout=True)
+    fig, axes = plt.subplots(2, 3, figsize=(11.5, 6.1), constrained_layout=True)
+    fig.set_constrained_layout_pads(w_pad=0.02, h_pad=0.02, wspace=0.05, hspace=0.03)
 
     for idx, (ax, (column, name)) in enumerate(zip(axes.flat, ELEMENT_LABELS.items())):
         scale, ticks = ELEMENT_SCALES[column]
 
-        positions: list[int] = []
+        positions: list[float] = []
         box_data: list[np.ndarray] = []
         box_colors: list[str] = []
 
-        for pos, category in enumerate(TECTONIC_ORDER, start=1):
+        for category_index, category in enumerate(TECTONIC_ORDER, start=1):
+            pos = category_index * CATEGORY_SPACING
             values = df.loc[df["TECTONIC SETTING"] == category, column].dropna()
             if scale == "log":
                 # log 尺度无法显示非正值，先剔除 <=0 的数据。
@@ -250,27 +282,41 @@ def create_selected_element_boxplots(
             box_data.append(array)
             box_colors.append(color)
 
-            # 半透明 jitter 散点叠加：必要时对大类别抽样，避免过于拥挤。
+            # 中文注释：大类别只抽样显示散点，箱体仍使用全部数据。
             if array.size > JITTER_MAX_POINTS:
                 sample = array[rng.choice(array.size, JITTER_MAX_POINTS, replace=False)]
             else:
                 sample = array
             jitter_x = pos + rng.uniform(-JITTER_WIDTH, JITTER_WIDTH, size=sample.size)
             ax.scatter(
-                jitter_x, sample,
-                s=SCATTER_SIZE, color=color, alpha=SCATTER_ALPHA,
-                linewidths=0, zorder=3, rasterized=True,
+                jitter_x,
+                sample,
+                s=SCATTER_HALO_SIZE,
+                color=color,
+                alpha=SCATTER_HALO_ALPHA,
+                linewidths=0,
+                zorder=0.8,
+                rasterized=True,
+            )
+            ax.scatter(
+                jitter_x,
+                sample,
+                s=SCATTER_SIZE,
+                color=color,
+                alpha=SCATTER_ALPHA,
+                linewidths=0,
+                zorder=1,
+                rasterized=True,
             )
 
         # 关闭默认离群点，箱体/须线/帽线均用细线，中位线略深以突出。
         box = ax.boxplot(
             box_data,
             positions=positions,
-            widths=0.6,
+            widths=BOX_WIDTH,
             patch_artist=True,
             showfliers=False,
-            # 须线用 2–98 百分位（而非默认 1.5×IQR），避免个别低值把下须拉得过长，
-            # 使 log 子图（尤其 La）底部更贴合主分布；完整分布交给叠加的 jitter 散点展示。
+            # 中文注释：须线使用第 2 和第 98 百分位，而不是默认 1.5×IQR。
             whis=(2, 98),
             boxprops=dict(linewidth=0.8, edgecolor="#555555"),
             whiskerprops=dict(linewidth=0.8, color="#555555"),
@@ -286,8 +332,6 @@ def create_selected_element_boxplots(
         all_values = np.concatenate(box_data) if box_data else np.array([1.0])
         if scale == "log":
             ax.set_yscale("log")
-            # 上界贴合数据最高点，下界对齐箱线须线下端，收紧多余空白；
-            # 少数低于须线的离群低散点不显示，与 showfliers=False 行为一致。
             whisker_ydata = np.concatenate([w.get_ydata() for w in box["whiskers"]])
             low = whisker_ydata[whisker_ydata > 0].min()
             if column in LOG_Y_LIMIT_QUANTILES:
@@ -296,13 +340,10 @@ def create_selected_element_boxplots(
                 )
                 high *= 10 ** LOG_Y_LIMIT_PADDING_DECADES
             else:
-                high = all_values.max() * 1.3
-            ax.set_ylim(low / 1.3, high)
+                high = all_values.max() * 1.12
+            ax.set_ylim(low / 1.15, high)
             ax.yaxis.set_major_locator(mticker.FixedLocator(ticks))
-            # 用 FuncFormatter 按刻度值格式化：范围外刻度被裁剪时标签也不会错位。
-            ax.yaxis.set_major_formatter(
-                mticker.FuncFormatter(lambda value, _pos: _format_log_tick(value))
-            )
+            ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda value, _pos: _format_log_tick(value)))
             ax.yaxis.set_minor_locator(mticker.NullLocator())
         else:
             if column in LINEAR_Y_LIMIT_QUANTILES:
@@ -312,35 +353,34 @@ def create_selected_element_boxplots(
             else:
                 upper_value = all_values.max()
             ax.set_ylim(0, upper_value * LINEAR_Y_LIMIT_PADDING)
-            # steps 限定为"整"步长，避免出现 1.5/4.5 这类不规整刻度。
-            ax.yaxis.set_major_locator(
-                mticker.MaxNLocator(nbins=5, steps=[1, 2, 2.5, 5, 10])
-            )
+            ax.yaxis.set_major_locator(mticker.MaxNLocator(nbins=5, steps=[1, 2, 2.5, 5, 10]))
             ax.yaxis.set_major_formatter(mticker.FuncFormatter(_format_linear_tick))
 
-        # 横轴类别（所有子图保持完全一致的顺序）。
-        ax.set_xticks(range(1, n_categories + 1))
-        # x轴分类缩写数量较多，稍微加粗可以提高论文图中的可读性。
-        ax.set_xticklabels(TECTONIC_ORDER, fontweight="semibold")
-        ax.set_xlim(0.4, n_categories + 0.6)
+        category_positions = [index * CATEGORY_SPACING for index in range(1, n_categories + 1)]
+        ax.set_xticks(category_positions)
+        ax.set_xticklabels(
+            TECTONIC_ORDER,
+            fontfamily="Microsoft YaHei",
+            fontweight="semibold",
+            fontsize=7,
+            ha="center",
+        )
+        if idx < 3:
+            ax.tick_params(axis="x", labelbottom=False)
+        ax.set_xlim(0.5 * CATEGORY_SPACING, (n_categories + 0.5) * CATEGORY_SPACING)
 
         _style_axis(ax)
 
-        # 左对齐的面板标题：标号 (a)–(f) 加粗，元素名称正常字重。
-        title = rf"$\mathbf{{({panel_letters[idx]})}}$  {name}"
-        # 放到子图内部左上角空白处，使用轴坐标避免受 constrained_layout 重新排版影响。
-        ax.text(
-            0.02, 0.98, title,
-            transform=ax.transAxes,
-            fontweight="semibold", 
-            ha="left", va="top",
-            fontsize=12, color="#222222",
-            zorder=5,
-        )
+        ylabel_pad = 0 if idx in (0, 3) else 3
+        ax.set_ylabel(name, fontsize=11, color="#333333", fontweight="semibold", labelpad=ylabel_pad)
 
-    # 共享坐标轴标题。
-    fig.supxlabel("Tectonic setting", fontsize=12, color="#222222", fontweight="semibold")
-    fig.supylabel("Concentration", x=0.000, fontsize=12, color="#222222", fontweight="semibold")
+        # 中文注释：编号样式与主项目 PCA 图保持一致。
+        _panel_tag(ax, panel_letters[idx])
+
+    for column_axes in axes.T:
+        fig.align_ylabels(column_axes)
+
+    fig.supxlabel("Tectonic setting", fontsize=13, color="#222222", fontweight="semibold")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     # 仅导出高分辨率 PNG（600 dpi），用于论文主文图排版。
