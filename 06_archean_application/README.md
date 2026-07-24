@@ -27,5 +27,5 @@ The full version will include:
   missing-encoded prediction (`run_final_prediction()`, loads the core model weights);
 - `extended_archean_pool_analysis.py` — candidate-pool construction that calls GeoDAN for prediction;
 - `domain_shift_diagnostics.py` — applicability-domain / domain-shift diagnostics (loads the core model);
-- `figure9_redesign.py`, `figure9_sensitivity.py` — Figure 9 main plot and bin-sensitivity plot
+- `archean_time_evolution.py`, `archean_time_evolution_sensitivity.py` — Archean time-evolution plot and bin-sensitivity plot
   (import the prediction module above).

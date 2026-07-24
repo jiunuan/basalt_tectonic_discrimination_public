@@ -37,7 +37,7 @@ CASE_PREDICTION_PATHS = {
 }
 
 
-# 中文注释：边框灰色与 Figure 9 主图和 PCA 图保持一致。
+# 中文注释：边框灰色与太古代时间演化主图和 PCA 图保持一致。
 SPINE_GRAY = "#000000"
 # 中文注释：左侧弧比例小字与 PCA 图 c 的样品数标签颜色一致。
 C_NLABEL = "#5F666D"

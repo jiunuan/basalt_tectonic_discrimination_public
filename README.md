@@ -38,8 +38,8 @@ before then, please contact the corresponding author by email.
 | `data/samples/` | De-identified data samples (insufficient to train / reproduce) | ✅ included |
 | `data/archean/.../predictions/` | Compact derived tables for the six-case heatmap/ridgeline | ✅ included |
 | `04_model/` | **GeoDAN dual-stream architecture + training + ablations / baselines + 5-fold CV** | ⛔ not included |
-| `05_interpretation/` | **SHAP interpretability (Figure 7, model-coupled)** | ⛔ not included |
-| `06_archean_application/` (core prediction scripts) | **Archean missing-encoded prediction + candidate-pool construction + Figure 9 + domain-shift diagnostics** | ⛔ not included |
+| `05_interpretation/` | **SHAP interpretability (model-coupled)** | ⛔ not included |
+| `06_archean_application/` (core prediction scripts) | **Archean missing-encoded prediction + candidate-pool construction + time-evolution analysis + domain-shift diagnostics** | ⛔ not included |
 | Model weights `*.pth`, full data, full prediction tables | — | ⛔ not included (data via Zenodo) |
 
 ---
@@ -155,9 +155,13 @@ candidate pool and complete GeoDAN prediction results) will be released via Zeno
 Full citation information (paper and Zenodo dataset, with DOIs) will be added upon the
 official release.
 
-## 7. License / Acknowledgements / Contact
+## 7. License / Acknowledgements
 
-- **License:** [MIT License](LICENSE) (please complete the author information in `LICENSE`).
+- **License:** [MIT License](LICENSE).
 - **Acknowledgements:** the GEOROC and PetDB databases and their data contributors;
   the Archean dataset of Liu et al. (2024).
-- **Contact:** `<corresponding-author email placeholder>`
+
+## Contact
+
+Shu-zhao Wu<br>
+shuzhao.wu@cugb.edu.cn.

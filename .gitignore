@@ -24,8 +24,8 @@ data/**
 06_archean_application/archean_vit_transformer_dualstream_predict_analysis.py
 06_archean_application/extended_archean_pool_analysis.py
 06_archean_application/domain_shift_diagnostics.py
-06_archean_application/figure9_redesign.py
-06_archean_application/figure9_sensitivity.py
+06_archean_application/archean_time_evolution.py
+06_archean_application/archean_time_evolution_sensitivity.py
 
 # -- Model weights / binary artifacts --
 *.pth

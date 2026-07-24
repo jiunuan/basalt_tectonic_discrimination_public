@@ -45,7 +45,7 @@ RB V CR CO NI BA SR Y ZR NB LA CE PR ND SM EU GD TB DY HO ER YB LU HF TA TH  (26
 ```
 
 They are arranged two ways: a **6×6 geochemical-affinity matrix** (ViT branch) and a
-**36-element sequence ordered by incompatibility** (Transformer branch).
+**36-element sequence ordered according to their standard electrode potentials (E°)** (Transformer branch).
 
 ## 4. The 9 tectonic-setting labels (`TECTONIC SETTING`)
 

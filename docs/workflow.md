@@ -47,11 +47,11 @@ contains hard-coded absolute paths.
 | 7 | Quantile-bin normalization (fit on pre-SMOTE training set) | `03_normalization/normalize.py` | ✅ |
 | 8 | **Training + ablations + baselines (GeoDAN dual-stream)** | `04_model/ablation_v4_vit_transformer.py` | ⛔ not included |
 | 8' | **5-fold cross-validation within the training set** | `04_model/kfold_vit_transformer.py` | ⛔ not included |
-| 9 | **SHAP interpretability (Figure 7)** | `05_interpretation/*` | ⛔ not included |
+| 9 | **SHAP interpretability** | `05_interpretation/*` | ⛔ not included |
 | 10a | **Archean candidate-pool construction (calls GeoDAN)** | `06_archean_application/extended_archean_pool_analysis.py` | ⛔ not included |
 | 10b | Geographic names were standardized and manually verified | `06_archean_application/standardize_craton_names.py` | ✅ |
 | 10c | **Archean missing-encoded prediction (main entry)** | `06_archean_application/archean_vit_transformer_dualstream_predict_analysis.py` | ⛔ not included |
-| 10d | **Figure 9 redesign + bin sensitivity** | `06_archean_application/figure9_redesign.py`, `figure9_sensitivity.py` | ⛔ not included |
+| 10d | **Archean time-evolution analysis + bin sensitivity** | `06_archean_application/archean_time_evolution.py`, `archean_time_evolution_sensitivity.py` | ⛔ not included |
 | 10e | 6-craton case-study composition + ridgeline | `06_archean_application/archean_case_studies_map_ridgeline.py` | ✅ |
 | 10f | **Applicability-domain / domain-shift diagnostics (loads the model)** | `06_archean_application/domain_shift_diagnostics.py` | ⛔ not included |
 | 10g | Distribution consistency | `06_archean_application/pca_distribution_consistency.py`, `training_application_distribution_consistency.py` | ✅ |
