@@ -164,4 +164,4 @@ official release.
 ## Contact
 
 Shu-zhao Wu<br>
-shuzhao.wu@cugb.edu.cn.
+shuzhao.wu@email.cugb.edu.cn
